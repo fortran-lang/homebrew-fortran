@@ -22,10 +22,10 @@ class Lfortran < Formula
 
   depends_on "cmake" => :build
   depends_on "emscripten" => :build
-  depends_on "lld" => :build
   depends_on "ninja" => :build
   depends_on "node" => :build
   depends_on "python@3.15" => :build
+  depends_on "lld"
   depends_on "llvm"
   depends_on "zlib"
 
@@ -42,6 +42,13 @@ class Lfortran < Formula
     # emcc generates its sysroot into its cache, which lives in emscripten's
     # Cellar; the build sandbox only allows writes to our own.
     ENV["EM_CACHE"] = (buildpath/"emcache").to_s
+
+    # libstdc++ 13 (Ubuntu 24.04's GCC) has no std::ldexpf/std::frexpf in
+    # <cmath>; the C++ overloads are equivalent and portable.
+    inreplace "src/libasr/pass/intrinsic_functions.h" do |s|
+      s.gsub! "std::ldexpf(", "std::ldexp("
+      s.gsub! "std::frexpf(", "std::frexp("
+    end
 
     # superenv defaults to -Os and would override the -O3 release flags below;
     # keep -O3 to match upstream and conda-forge (compiler and runtime).
