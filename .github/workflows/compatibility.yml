@@ -24,11 +24,11 @@ jobs:
         include:
           - os: macos-26
           - os: macos-15
-          - os: ubuntu-latest
+          - os: ubuntu-26.04
             container:
               image: ghcr.io/homebrew/brew:main
               options: --privileged
-          - os: ubuntu-24.04-arm
+          - os: ubuntu-26.04-arm
             container:
               image: ghcr.io/homebrew/brew:main
               options: --privileged
@@ -54,7 +54,7 @@ jobs:
     name: Open revision-bump pull request
     needs: check
     if: failure()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
       contents: write
