@@ -123,6 +123,6 @@ jobs:
 
           This bumps the revision and removes the bottle block so that new bottles are built for the current dependencies.
 
-          The test workflow does not start automatically for pull requests opened with GITHUB_TOKEN. Start it manually (or re-run the pending run), and add the pr-pull label once it is green.
+          The test workflow does not start automatically for pull requests opened with GITHUB_TOKEN. Start it manually (or re-run the pending run), then run the publish workflow with this pull request's number once it is green.
           EOF
           )"

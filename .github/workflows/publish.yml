@@ -1,13 +1,22 @@
 name: publish
 
 on:
-  pull_request_target:
-    types:
-      - labeled
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+        type: number
+
+permissions:
+  actions: read
+  checks: read
+  contents: write
+  issues: read
+  pull-requests: write
 
 jobs:
   publish:
-    if: contains(github.event.pull_request.labels.*.name, 'pr-pull')
     runs-on: ubuntu-latest
 
     steps:
@@ -21,7 +30,7 @@ jobs:
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
           HOMEBREW_NO_INSTALL_FROM_API: 1
-          PULL_REQUEST: ${{ github.event.pull_request.number }}
+          PULL_REQUEST: ${{ inputs.pr }}
         run: brew pr-pull --debug --tap="${GITHUB_REPOSITORY}" "${PULL_REQUEST}"
 
       - name: Push commits
@@ -31,7 +40,13 @@ jobs:
           branch: "main"
 
       - name: Delete branch
-        if: github.event.pull_request.head.repo.fork == false
         env:
-          BRANCH: ${{ github.event.pull_request.head.ref }}
-        run: git push --delete origin "${BRANCH}"
+          GH_TOKEN: ${{ github.token }}
+          PULL_REQUEST: ${{ inputs.pr }}
+        run: |
+          branch=$(gh pr view "$PULL_REQUEST" --repo "$GITHUB_REPOSITORY" \
+            --json headRefName,isCrossRepository \
+            --jq 'if .isCrossRepository then "" else .headRefName end')
+          if [[ -n "$branch" ]]; then
+            git push --delete origin "$branch"
+          fi
