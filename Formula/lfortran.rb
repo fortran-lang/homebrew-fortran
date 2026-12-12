@@ -12,12 +12,11 @@ class Lfortran < Formula
   end
 
   bottle do
-    root_url "https://github.com/fortran-lang/homebrew-fortran/releases/download/lfortran-0.69.0"
-    rebuild 1
-    sha256 cellar: :any, arm64_tahoe:   "22b9f7228979c051975406c023bceeb75a38a96f1cf4b1f32ce756f3aed86c64"
-    sha256 cellar: :any, arm64_sequoia: "ca03c8776e5f94ad355ea60ed09aa48152204dcc9026b24a1ccc5886cead3cd4"
-    sha256 cellar: :any, arm64_linux:   "9d83ec563717d3c4e43866a51f6d15b3009ddf3986a00ffecc6965a37b23402f"
-    sha256 cellar: :any, x86_64_linux:  "b7c65bd183e1ad2ab1dbf5ef64026ecd15fa4152d2748053da7f1e359d17f47c"
+    root_url "https://github.com/fortran-lang/homebrew-fortran/releases/download/lfortran-0.70.0"
+    sha256 cellar: :any, arm64_tahoe:   "5362e7839e3007f90d8055d3b92a858fc246f875faf46109d5100c7dea758945"
+    sha256 cellar: :any, arm64_sequoia: "424ef966178a550ac63e1293a7e179e6eef3d301e9751adf7a945b956e06c896"
+    sha256 cellar: :any, arm64_linux:   "96123901c1007f90c087d7efde287b8b5ad4e479d6d95b94959fead72d93b370"
+    sha256 cellar: :any, x86_64_linux:  "27ad6086f7eb470c33ae410298a3068e92cd316615524d13067653677d347ce7"
   end
 
   depends_on "cmake" => :build
