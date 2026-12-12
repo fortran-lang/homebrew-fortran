@@ -43,12 +43,17 @@ class Lfortran < Formula
     # Cellar; the build sandbox only allows writes to our own.
     ENV["EM_CACHE"] = (buildpath/"emcache").to_s
 
-    # libstdc++ 13 (Ubuntu 24.04's GCC) has no std::ldexpf/std::frexpf in
-    # <cmath>; the C++ overloads are equivalent and portable.
+    # 0.70.0 uses std::ldexpf/std::frexpf, which GCC 13's libstdc++ (in the
+    # brew:main Linux container) does not declare; the float overloads of
+    # std::ldexp/std::frexp are equivalent.
     inreplace "src/libasr/pass/intrinsic_functions.h" do |s|
       s.gsub! "std::ldexpf(", "std::ldexp("
       s.gsub! "std::frexpf(", "std::frexp("
     end
+
+    # Homebrew's lld is shared-only; in-process LLD needs static archives to
+    # mix with the static LLVM, so ELF keeps the compiler driver.
+    inreplace "CMakeLists.txt", 'CMAKE_SYSTEM_NAME STREQUAL "Linux"', "FALSE"
 
     # superenv defaults to -Os and would override the -O3 release flags below;
     # keep -O3 to match upstream and conda-forge (compiler and runtime).
