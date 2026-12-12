@@ -22,7 +22,7 @@ defaults:
 
 jobs:
   detect:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
       pull-requests: write
@@ -49,7 +49,7 @@ jobs:
     name: Report failure
     needs: detect
     if: failure()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       issues: write
     steps:
