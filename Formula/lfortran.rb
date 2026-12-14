@@ -1,8 +1,8 @@
 class Lfortran < Formula
   desc "Modern interactive LLVM-based Fortran compiler"
   homepage "https://lfortran.org"
-  url "https://github.com/lfortran/lfortran/releases/download/v0.70.0/lfortran-0.70.0.tar.gz"
-  sha256 "1febdc0ada92518deb260a90ed5b8c61702855522788b96535b233e33916b741"
+  url "https://github.com/lfortran/lfortran/releases/download/v0.70.1/lfortran-0.70.1.tar.gz"
+  sha256 "fdb3933c3f0305a2a93fc6e43b331f44332f3de9132164b4c9518cbb20c1b627"
   license "BSD-3-Clause"
 
   livecheck do
