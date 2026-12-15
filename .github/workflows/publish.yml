@@ -18,8 +18,18 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-26.04
+    timeout-minutes: 30
 
     steps:
+      - name: Check PR CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+        run: |
+          state=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json state --jq .state)
+          [[ "$state" == OPEN ]] || { echo "::error::PR #$PR is ${state}, not OPEN"; exit 1; }
+          gh pr checks "$PR" --repo "$GITHUB_REPOSITORY" --watch --fail-fast
+
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@2026.12.07.1
 
