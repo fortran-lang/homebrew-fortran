@@ -19,7 +19,7 @@ brew install fortls
 
 1) The daily `version_detector` workflow checks for new releases and opens a version-bump PR if it finds one.
 2) The `test` workflow builds the formula from source on all supported platforms and uploads the bottles as CI artifacts. Approve the CI workflow and wait until it is green.
-3) Once CI is green, run the `publish` workflow from the Actions tab and pass the PR number.
+3) Once CI is green, switch to the Actions tab and run the `publish` workflow from `main` with the PR number as input.
 4) The `publish` workflow runs `brew pr-pull`: it downloads the bottles from CI artifacts, uploads them to a GitHub Release (creating it if needed), commits the `bottle` block to the formula, pushes to `main`, and cleans up the PR branch. Do not merge the PR manually.
 
 ## License
